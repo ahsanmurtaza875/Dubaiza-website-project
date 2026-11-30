@@ -6,7 +6,8 @@ const jwt = require('jsonwebtoken');
 
 const app = express();
 app.use(express.json());
-app.use(express.static('public'));   // serves your website files
+const path = require('path');
+app.use(express.static(path.join(__dirname, 'public')));
 
 // 1. Connect to the database
 mongoose.connect(process.env.MONGO_URI)
@@ -49,5 +50,9 @@ app.post('/api/login', async (req, res) => {
   } catch (e) { res.status(500).json({ error: 'server' }); }
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log('Running on port ' + PORT));
+if (require.main === module) {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => console.log('Running on port ' + PORT));
+}
+
+module.exports = app;
