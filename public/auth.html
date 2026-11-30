@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dubaiza</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap top"><button class="lang" id="lang"></button></div>
+
+<main class="auth">
+  <div class="tabs"><div id="mode">
+    <button type="button" data-m="login" class="on"></button>
+    <button type="button" data-m="signup"></button>
+  </div></div>
+
+  <form id="form">
+    <div id="nameBox"><label data-t="name"></label><input id="name" autocomplete="name"></div>
+    <label data-t="email"></label><input id="email" type="email" required autocomplete="email">
+    <label data-t="pass"></label><input id="pass" type="password" required minlength="6" autocomplete="current-password">
+    <button class="pill" id="go"></button>
+    <p id="msg"></p>
+  </form>
+  <p class="back"><a href="index.html" data-t="back"></a></p>
+</main>
+
+<script src="auth.js"></script>
+</body>
+</html>
