@@ -9,11 +9,15 @@ app.use(express.json());
 const path = require('path');
 app.use(express.static(path.join(__dirname, 'public')));
 
-// 1. Connect to the database
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log('Database connected'))
-  .catch(err => console.log('Database error:', err.message));
-
+let connecting;
+function connectDB() {
+  if (!connecting) connecting = mongoose.connect(process.env.MONGO_URI);
+  return connecting;
+}
+app.use(async (req, res, next) => {
+  try { await connectDB(); next(); }
+  catch (e) { console.log('Database error:', e.message); res.status(500).json({ error: 'server' }); }
+});
 // 2. Describe what a user looks like in the database
 const User = mongoose.model('User', new mongoose.Schema({
   name: { type: String, required: true },
