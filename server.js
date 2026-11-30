@@ -49,8 +49,5 @@ app.post('/api/login', async (req, res) => {
   } catch (e) { res.status(500).json({ error: 'server' }); }
 });
 
-app.listen(3000, () => console.log('Open http://localhost:3000'));
-
-app.listen(3000, () => console.log('Open http://localhost:3000'));
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log('Running on port ' + PORT));
